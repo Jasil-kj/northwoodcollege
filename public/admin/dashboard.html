@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | EduReach Academy</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        body {
+            background-color: var(--bg-light);
+            color: var(--navy);
+        }
+
+        .dash-header {
+            background-color: var(--navy);
+            padding: 1rem 0;
+            color: white;
+            margin-bottom: 2rem;
+        }
+
+        .dash-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 5%;
+        }
+
+        .dash-card {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+            border-top: 4px solid var(--gold);
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        th,
+        td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background: var(--bg-light);
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            color: var(--text-light);
+        }
+
+        tr:hover {
+            background: #fdfdfd;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="dash-header">
+        <div class="dash-container" style="display: flex; justify-content: space-between; align-items: center;">
+            <a href="/" class="logo" style="color: white; text-decoration: none;">
+                <span style="font-size: 1.5rem;">🎓</span> EduReach <span style="color: var(--gold);">Admin</span>
+            </a>
+            <a href="/api/auth/logout" class="btn btn-outline" style="border-color: white; color: white;">LOGOUT</a>
+        </div>
+    </header>
+
+    <div class="dash-container">
+        <div class="dash-card">
+            <h3>Overview</h3>
+            <div style="font-size: 3rem; color: var(--gold); font-weight: 800; margin-top: 1rem;" id="total-leads">0
+            </div>
+            <p style="color: var(--text-light);">Total Inquiries Received</p>
+        </div>
+
+        <div class="dash-card">
+            <h3 style="margin-bottom: 1rem;">Recent Inquiries</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Course</th>
+                            <th>Message</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leads-table">
+                        <tr>
+                            <td colspan="5" style="text-align:center;">Loading...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                const res = await fetch('/api/admin/dashboard');
+                if (res.status === 401) {
+                    window.location.href = '/admin/login.html';
+                    return;
+                }
+
+                const { leads } = await res.json();
+
+                document.getElementById('total-leads').textContent = leads ? leads.length : 0;
+
+                const tbody = document.getElementById('leads-table');
+                if (leads && leads.length > 0) {
+                    tbody.innerHTML = leads.map(lead => `
+                        <tr>
+                            <td>${new Date(lead.created_at).toLocaleDateString()}</td>
+                            <td style="font-weight: 600;">${lead.name}</td>
+                            <td><a href="mailto:${lead.email}" style="color: var(--navy);">${lead.email}</a><br><small>${lead.phone || ''}</small></td>
+                            <td><span style="background: var(--bg-light); padding: 5px 10px; border-radius: 4px; font-size: 0.85rem;">${lead.course || 'N/A'}</span></td>
+                            <td><div style="max-height: 60px; overflow-y: auto; font-size: 0.9rem;">${lead.message || 'N/A'}</div></td>
+                        </tr>
+                    `).join('');
+                } else {
+                    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;">No inquiries found.</td></tr>';
+                }
+            } catch (err) {
+                console.error('Error fetching dashboard data:', err);
+                document.getElementById('leads-table').innerHTML = '<tr><td colspan="5" style="text-align:center; color: red;">Error loading data.</td></tr>';
+            }
+        });
+    </script>
+</body>
+
+</html>

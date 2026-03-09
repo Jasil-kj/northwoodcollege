@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enroll Now | EduReach Academy</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body style="background-color: var(--navy); color: white;">
+
+    <nav class="navbar" style="background-color: var(--navy);">
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center;">
+            <a href="/" class="logo">
+                <span style="font-size: 1.8rem;">🎓</span> EduReach <span>Academy</span>
+            </a>
+            <div class="mobile-menu-btn">☰</div>
+            <ul class="nav-links">
+                <li><a href="/about.html">About</a></li>
+                <li><a href="/courses.html">Academics</a></li>
+                <li><a href="/enroll.html" style="color: var(--gold);">Admissions</a></li>
+                <li><a href="/results.html">Campus Life</a></li>
+                <li><a href="/contact.html">Research</a></li>
+                <li><a href="/enroll.html" class="btn">Apply Now</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Landing Page Hero -->
+    <header class="hero" style="min-height: auto; padding: 150px 0 100px;">
+        <div class="container hero-content" style="text-align: center; margin: 0 auto;">
+            <h1 style="font-size: 4rem; margin-bottom: 2rem;">New Batch <span style="color: var(--gold);">Starting
+                    Soon</span></h1>
+
+            <!-- Countdown Timer -->
+            <div id="countdown" style="margin-bottom: 3rem;"></div>
+
+            <p style="font-size: 1.3rem; color: var(--text-light); max-width: 600px; margin: 0 auto;">Secure your spot
+                in the incoming batch. Fill out the application form below to begin your journey with us.</p>
+        </div>
+    </header>
+
+    <section class="section-padding" style="background: var(--bg-light); color: var(--navy);">
+        <div class="container" style="max-width: 700px;">
+            <div class="card" style="margin-top: -100px; position: relative; z-index: 10;">
+                <h2 style="text-align: center; margin-bottom: 2rem; color: var(--navy); text-transform: uppercase;">
+                    Enrollment <span style="color: var(--gold);">Application</span></h2>
+
+                <form id="enroll-form">
+                    <div class="alert"></div>
+                    <div class="form-group">
+                        <label style="display: block; margin-bottom: 8px; font-weight: 600;">Full Name *</label>
+                        <input type="text" name="name" class="form-control" required placeholder="John Doe">
+                    </div>
+
+                    <div class="grid-3" style="grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 1.5rem;">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label style="display: block; margin-bottom: 8px; font-weight: 600;">Email Address *</label>
+                            <input type="email" name="email" class="form-control" required
+                                placeholder="john@example.com">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label style="display: block; margin-bottom: 8px; font-weight: 600;">Phone Number *</label>
+                            <input type="text" name="phone" class="form-control" required placeholder="+1 234 567 8900">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label style="display: block; margin-bottom: 8px; font-weight: 600;">Course of Interest
+                            *</label>
+                        <select name="course" class="form-control" required style="appearance: auto;">
+                            <option value="">Select a Course</option>
+                            <option value="medical_health">Medical & Health Sciences</option>
+                            <option value="business_management">Business & Management</option>
+                            <option value="engineering_tech">Engineering & Technology</option>
+                            <option value="law_policy">Law & Public Policy</option>
+                            <option value="arts_design">Arts & Design</option>
+                            <option value="science_humanities">Science & Humanities</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label style="display: block; margin-bottom: 8px; font-weight: 600;">Additional
+                            Information</label>
+                        <textarea name="message" class="form-control"
+                            placeholder="Tell us about your academic background or ask any questions..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn" style="width: 100%; font-size: 1.1rem; padding: 1.2rem;">ENROLL
+                        NOW</button>
+                    <p style="text-align: center; margin-top: 1.5rem; color: var(--text-light); font-size: 0.9rem;">
+                        By clicking "Enroll Now", you agree to our Terms of Service and Privacy Policy. Our admissions
+                        team will contact you shortly.
+                    </p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="background-color: var(--bg-light); padding: 3rem 0; border: none; color: var(--navy-lighter);">
+        <div class="container" style="text-align: center;">
+            &copy; 2024 EduReach Academy. All rights reserved.
+        </div>
+    </footer>
+
+    <script src="/js/main.js"></script>
+    <script>
+        // Auto-select course from URL parameter
+        const urlParams = new URLSearchParams(window.location.search);
+        const course = urlParams.get('course');
+        if (course) {
+            const select = document.querySelector('select[name="course"]');
+            if (select) select.value = course;
+        }
+    </script>
+</body>
+
+</html>
