@@ -58,7 +58,7 @@ async function fetchFaculty() {
             </div>
             <h3 class="faculty-name">Dr. Eleanor Vance</h3>
             <div class="faculty-title">Professor of AI</div>
-            <p class="faculty-desc">White ipsmun dolor sit amet, consectetur with share vision, dynamic campus life.</p>
+            <p class="faculty-desc">A pioneer in machine learning research with over 15 years of experience, Dr. Vance leads our AI lab and has published 50+ papers in top-tier journals.</p>
         </div>
         <div class="faculty-card">
             <div class="faculty-img-wrapper">
@@ -66,7 +66,7 @@ async function fetchFaculty() {
             </div>
             <h3 class="faculty-name">Prof. Aris Thorne</h3>
             <div class="faculty-title">Chair of Bioengineering</div>
-            <p class="faculty-desc">White ipsmun dolor sit amet, consectetur with share vision, dynamic campus life.</p>
+            <p class="faculty-desc">An award-winning researcher in biomedical devices, Prof. Thorne bridges engineering and medicine to develop life-saving technologies for global health.</p>
         </div>
         <div class="faculty-card">
             <div class="faculty-img-wrapper">
@@ -74,7 +74,7 @@ async function fetchFaculty() {
             </div>
             <h3 class="faculty-name">Dr. Kenji Tanaka</h3>
             <div class="faculty-title">Dean of Humanities</div>
-            <p class="faculty-desc">White ipsmun dolor sit amet, consectetur with share vision, dynamic campus life.</p>
+            <p class="faculty-desc">With expertise in comparative literature and cultural studies, Dr. Tanaka fosters critical thinking and creative expression across all disciplines.</p>
         </div>
     `;
 }
